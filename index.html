@@ -3485,8 +3485,8 @@ function gBanner(){
   return ''}
 function gHeroBtns(){
   if(!gEnabled())return '';
-  if(G.user)return '<button class="btn sm ghost outbtn" data-a="g-signout" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15.5 8l4 4-4 4M19.5 12H9.5"/></svg>Sign out</button>';
-  return '<button class="btn sm gbtn" data-a="g-signin" type="button">'+GLOGO+'<span>Sign in<span class="gw"> with Google</span></span></button>'}
+  if(G.user)return '<button class="btn sm ghost outbtn" data-a="g-signout" type="button" title="Sign out" aria-label="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15.5 8l4 4-4 4M19.5 12H9.5"/></svg>Sign out</button>';
+  return '<button class="btn sm gbtn" data-a="g-signin" type="button" title="Sign in with Google" aria-label="Sign in with Google">'+GLOGO+'<span>Sign in<span class="gw"> with Google</span></span></button>'}
 
 /* --- background upkeep --- */
 function gPoll(){
@@ -4083,7 +4083,7 @@ function viewProfile(){
   return gBanner()+exBanner()+
   '<section class="hero2" aria-label="Profile"><div class="coverwrap">'+cover+'<button class="cvbtn" data-a="edit-cover" type="button">'+I.image+'<span class="cvl">Change cover</span></button></div>'+
   '<div class="hbody"><div class="avatar" style="--h1:'+(h%360)+';--h2:'+((h%360+60)%360)+'" aria-hidden="true">'+(p.photo?'<img src="'+p.photo+'" alt="">':esc(initials))+'</div>'+
-  '<div class="herotxt">'+'<h1>'+esc(name)+'</h1><div class="hmeta"><div class="hleft"><p class="meta since">'+since+'</p>'+'</div><div class="hacct"><div class="hrow"><button class="btn sm editbtn" data-a="edit-profile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></svg>Edit profile</button><button class="btn sm expbtn" data-a="year-summary" data-y="'+yr+'" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Export</button>'+gHeroBtns()+'</div></div></div></div>'+
+  '<div class="herotxt">'+'<h1>'+esc(name)+'</h1><div class="hmeta"><div class="hleft"><p class="meta since">'+since+'</p>'+'</div><div class="hacct"><div class="hrow"><button class="btn sm editbtn" data-a="edit-profile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>Edit<span class="ep"> profile</span></span></button><button class="btn sm expbtn" data-a="year-summary" data-y="'+yr+'" type="button" title="Export" aria-label="Export"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Export</button>'+gHeroBtns()+'</div></div></div></div>'+
   '<p class="bio" style="grid-column:1/-1">'+(p.bio?esc(p.bio):'<button type="button" class="linkbtn" data-a="edit-profile">I watch films to live other lives, and keep the ones that stay with me.</button>')+'</p>'+
   (chips?'<div class="facts">'+chips+'</div>':'')+
   '</div>'+
@@ -6410,5 +6410,52 @@ html .hero2.herostats .stats.kpis::before,html .hero2.herostats .stats.kpis::aft
 .hero2 .stats.kpis.det .khead>b,.hero2 .stats.kpis.det .khead strong,.hero2 .stats.kpis.det .khead span{color:#fff}
 .hero2 .stats.kpis.det ul{padding:0 4px}
 @media (max-width:760px){.hero2 .stats.kpis.det .khead{padding:16px 20px}}
+
+/* ---- citação com aspas grandes ao lado (como na foto) ---- */
+html:root .hero2 .bio{display:flex;justify-content:flex-start;align-items:flex-start;gap:14px;margin:22px 0 4px;padding:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:26px;line-height:1.4;color:var(--fg);text-align:left;text-wrap:balance}
+html:root .hero2 .bio::before{content:"\201C";display:block;position:static;flex:none;width:auto;height:30px;margin:-10px 0 0;background:none;border-radius:0;font-family:Georgia,"Times New Roman",serif;font-style:normal;font-weight:700;font-size:70px;line-height:1;color:var(--accent);opacity:.8}
+html:root .hero2 .bio .linkbtn{font:inherit;color:inherit;text-align:left}
+
+/* ---- botões simples, à direita e logo abaixo da capa ---- */
+html:root .hero2 .hbody{position:relative}
+html:root .hero2 :is(.herotxt,.hmeta,.hacct,.hleft){position:static}
+html:root .hero2 .hmeta{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;margin-top:10px}
+html:root .hero2 .hmeta .hacct{display:contents}
+html:root .hero2 .hmeta .hrow{position:absolute;z-index:3;top:var(--btop,80px);right:18px;display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:6px;width:auto;margin:0;min-height:0;padding:0;border:0}
+html:root .hero2 .hrow .btn.sm{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;flex:none;width:auto;min-height:36px;margin:0;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:none}
+html:root .hero2 .hrow .btn.sm svg{display:block;width:15px;height:15px;flex:none}
+html:root .hero2 .hrow .btn.sm:hover{background:var(--surface-2)}
+html:root .hero2 .hrow .btn.sm.editbtn{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+html:root .hero2 .hrow .btn.sm.editbtn:hover{background:var(--accent);filter:brightness(1.07)}
+html:root .hero2 .hrow .btn.sm .gw{display:none}
+@media (max-width:760px){
+ html:root .hero2 .hmeta .hrow{right:12px;gap:5px}
+ html:root .hero2 .hrow .btn.sm{min-height:34px;padding:6px 11px;font-size:12.5px}
+ html:root .hero2 .hrow .btn.sm svg,html:root .hero2 .hrow .ep{display:none}
+ html:root .hero2 .bio{font-size:22px;gap:10px;padding:0}
+ html:root .hero2 .bio::before{font-size:58px;height:26px;margin-top:-8px}
+}
+
+/* ---- botões separados: Edit em pílula, Export e Sign em círculos ---- */
+html:root .hero2 .hmeta .hrow{gap:7px}
+html:root .hero2 .hrow .btn.sm{height:36px;min-height:36px;box-shadow:0 6px 14px -9px rgba(0,0,0,.35)}
+html:root .hero2 .hrow .btn.sm:not(.editbtn){width:36px;padding:0;gap:0;font-size:0;border-radius:50%}
+html:root .hero2 .hrow .btn.sm:not(.editbtn) svg{display:block;width:17px;height:17px}
+html:root .hero2 .hrow .btn.sm:not(.editbtn):not(.gbtn) svg{color:var(--accent)}
+html:root .hero2 .hrow .btn.sm:not(.editbtn) span{display:none}
+html:root .hero2 .hrow .btn.sm.editbtn{padding:0 15px}
+html:root .hero2 .hrow .btn.sm.editbtn svg{display:block}
+
+/* ---- computador: três botões normais, com ícone e nome ---- */
+@media (min-width:761px){
+ html:root .hero2 .hmeta .hrow{gap:10px;right:24px}
+ html:root .hero2 .hrow .btn.sm,html:root .hero2 .hrow .btn.sm:not(.editbtn){width:auto;height:40px;min-height:40px;padding:0 18px;gap:8px;border-radius:12px;font-size:14px;font-weight:600;transition:transform .15s,box-shadow .15s,background-color .15s,border-color .15s}
+ html:root .hero2 .hrow .btn.sm:not(.editbtn) span{display:inline}
+ html:root .hero2 .hrow .btn.sm:not(.editbtn) span span.gw{display:none}
+ html:root .hero2 .hrow .btn.sm:not(.editbtn){border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+ html:root .hero2 .hrow .btn.sm:hover{transform:translateY(-1px);box-shadow:0 10px 18px -10px rgba(0,0,0,.4)}
+ html:root .hero2 .hrow .btn.sm:not(.editbtn):hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+}
+@media (prefers-reduced-motion:reduce){html:root .hero2 .hrow .btn.sm{transition:none}html:root .hero2 .hrow .btn.sm:hover{transform:none}}
 </style>
-</body></html>
+<script>(function(){function f(){var h=document.querySelector('.hero2 .hbody'),a=h&&h.querySelector('.avatar');if(a)h.style.setProperty('--btop',(a.offsetTop+a.offsetHeight/2+12)+'px')}new MutationObserver(function(){requestAnimationFrame(f)}).observe(document.body,{childList:true,subtree:true});addEventListener('resize',f);f()})()</script></body></html>

@@ -3009,6 +3009,74 @@ html:not([data-hdr="classic"]) .ch-mood .chtop::before{-webkit-mask-position:rig
 /* ---- theme switch: wipe with dripping edge ---- */
 @property --vt-y{syntax:"<length>";inherits:false;initial-value:-600px}
 html[data-vt] *,html[data-vt] *::before,html[data-vt] *::after{transition:none !important}
+
+/* ---- cartões de destaques (como na foto) ---- */
+html:root .hero2 .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html:root .hero2 .facts .fact{grid-column:auto;justify-content:center;gap:1px;min-height:96px;padding:14px 16px 14px 82px;border:0;border-radius:30px;
+ background:linear-gradient(105deg,color-mix(in srgb,var(--fc) 14%,var(--surface)),color-mix(in srgb,var(--fc) 4%,var(--surface)));
+ box-shadow:0 14px 24px -16px color-mix(in srgb,var(--fc) 60%,transparent)}
+html:root .hero2 .facts .fact::after{content:"";position:absolute;right:-4px;bottom:-6px;width:70px;height:70px;background:var(--fc);opacity:.13;pointer-events:none;
+ -webkit-mask:var(--wm) center/contain no-repeat;mask:var(--wm) center/contain no-repeat}
+html:root .hero2 .facts .f-dir{--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 4h3l2 4H5L3 6zM9 4h3l2 4h-3zM15 4h3l2 4h-3z'/%3E%3C/svg%3E")}
+html:root .hero2 .facts .f-gen{--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M3 3h9l9 9-9 9-9-9zM7.5 6a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z'/%3E%3C/svg%3E")}
+html:root .hero2 .facts .f-top{--fc:#fa5700;--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 3 6.5 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21.100l1.400-7L2 9.300l7-.800z'/%3E%3C/svg%3E")}
+html:root .hero2 .facts .fact .fi{margin:0;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--muted)}
+html:root .hero2 .facts .fact .fi svg{position:absolute;left:18px;top:50%;margin-top:-23px;width:46px;height:46px;padding:13px;border-radius:50%;
+ background:var(--fc);color:#fff;fill:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--fc) 20%,transparent)}
+html:root .hero2 .facts .fact b{position:relative;z-index:1;font-size:19px;line-height:1.25}
+html:root .hero2 .facts .fact small{margin:0;font-size:12.5px;font-weight:700}
+
+/* ---- citação ---- */
+html:root .hero2 .bio{grid-column:1/-1;margin-top:22px;padding:20px 24px 20px 68px;max-width:none;border:0;border-radius:26px;
+ background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 11%,var(--surface)),color-mix(in srgb,var(--accent) 3%,var(--surface)));
+ box-shadow:0 14px 26px -18px color-mix(in srgb,var(--accent) 60%,transparent);
+ font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.45;color:var(--fg);text-wrap:balance}
+html:root .hero2 .bio::before{left:22px;top:8px;font-size:72px;opacity:.7}
+
+@media (max-width:760px){
+ html:root .hero2 .facts{grid-template-columns:minmax(0,1fr);gap:10px}
+ html:root .hero2 .facts .fact{min-height:80px;padding:11px 64px 11px 76px;border-radius:24px}
+ html:root .hero2 .facts .fact .fi svg{left:16px;margin-top:-21px;width:42px;height:42px;padding:12px}
+ html:root .hero2 .facts .fact b{font-size:18px}
+ html:root .hero2 .facts .fact::after{width:62px;height:62px}
+ html:root .hero2 .bio{padding:38px 18px 18px;font-size:18px;border-radius:22px}
+ html:root .hero2 .bio::before{left:16px;top:2px;font-size:60px}
+}
+
+/* ---- anos: ícone alinhado com o ano, a barra e o total ---- */
+html:root .yl2 .yf{grid-template-rows:auto auto;row-gap:6px;align-items:center}
+html:root .yl2 .yf :is(.yf-d,.yf-y,.yf-s,.yf-n){grid-row:1;align-self:center;margin-top:0;margin-bottom:0}
+html:root .yl2 .yf .yf-y small{position:absolute;margin-top:2px}
+html:root .yl2 .yf .yf-y{position:relative}
+html:root .yl2 .yf .yf-n :is(b,small){line-height:1}
+/* ---- citação sem sublinhado, alinhada à esquerda ---- */
+html:root .hero2 .bio .linkbtn{font:inherit;color:inherit;text-align:left;text-decoration:none;padding:0;margin:0}
+
+/* ---- citação simples ---- */
+html:root .hero2 .bio{margin:22px 0 0;padding:0 12px;border:0;border-radius:0;background:none;box-shadow:none;text-align:center;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.5;color:var(--muted);text-wrap:balance}
+html:root .hero2 .bio::before{content:"";display:block;position:static;width:32px;height:2px;margin:0 auto 12px;border-radius:2px;background:var(--accent);opacity:1}
+html:root .hero2 .bio .linkbtn{text-align:center}
+
+/* ---- citação com um pouco mais de destaque ---- */
+html:root .hero2 .bio{font-size:21px;font-weight:500;color:var(--fg)}
+html:root .hero2 .bio::before{width:44px;height:3px}
+html:root .hero2 .bio .linkbtn{color:inherit;font:inherit}
+/* ---- telemóvel: dois cartões em cima e um em baixo ---- */
+@media (max-width:760px){
+ html:root .hero2 .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:root .hero2 .facts .fact:last-child:nth-child(odd){grid-column:1/-1}
+ html:root .hero2 .facts .fact{padding:12px 8px 12px 55px;min-height:92px}
+ html:root .hero2 .facts .fact .fi{font-size:11.5px;line-height:1.3}
+ html:root .hero2 .facts .fact .fi svg{left:11px;margin-top:-17px;width:34px;height:34px;padding:9px;box-shadow:0 0 0 4px color-mix(in srgb,var(--fc) 20%,transparent)}
+ html:root .hero2 .facts .fact b{font-size:16.5px;white-space:normal;overflow-wrap:break-word}
+ html:root .hero2 .facts .fact::after{width:48px;height:48px}
+}
+
+@media (max-width:760px){
+ html:root .hero2 .facts .fact{padding:12px 12px 13px;min-height:0;gap:4px}
+ html:root .hero2 .facts .fact .fi{gap:9px;min-height:34px;margin-bottom:4px;padding-left:2px}
+ html:root .hero2 .facts .fact .fi svg{position:static;flex:none;margin:0;width:30px;height:30px;padding:8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 20%,transparent)}
+}
 </style>
 </head>
 <body>
@@ -4016,9 +4084,10 @@ function viewProfile(){
   '<section class="hero2" aria-label="Profile"><div class="coverwrap">'+cover+'<button class="cvbtn" data-a="edit-cover" type="button">'+I.image+'<span class="cvl">Change cover</span></button></div>'+
   '<div class="hbody"><div class="avatar" style="--h1:'+(h%360)+';--h2:'+((h%360+60)%360)+'" aria-hidden="true">'+(p.photo?'<img src="'+p.photo+'" alt="">':esc(initials))+'</div>'+
   '<div class="herotxt">'+'<h1>'+esc(name)+'</h1><div class="hmeta"><div class="hleft"><p class="meta since">'+since+'</p>'+'</div><div class="hacct"><div class="hrow"><button class="btn sm editbtn" data-a="edit-profile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></svg>Edit profile</button><button class="btn sm expbtn" data-a="year-summary" data-y="'+yr+'" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Export</button>'+gHeroBtns()+'</div></div></div></div>'+
-  '<p class="bio" style="grid-column:1/-1">'+(p.bio?esc(p.bio):'<button type="button" class="linkbtn" data-a="edit-profile">Add a line about your taste in cinema</button>')+'</p>'+
+  '<p class="bio" style="grid-column:1/-1">'+(p.bio?esc(p.bio):'<button type="button" class="linkbtn" data-a="edit-profile">I watch films to live other lives, and keep the ones that stay with me.</button>')+'</p>'+
   (chips?'<div class="facts">'+chips+'</div>':'')+
   '</div>'+
+  '</section><section class="hero2 herostats" aria-label="Statistics summary">'+
   profileStats(all?'All time':yr,thisYear,new Set(YE.map(function(e){return e.filmId})).size,avg,rated.length,likes,rew)+'</section>'+
   periodPicker(years,yr,all)+'<nav class="pills jump" aria-label="Jump to"><span class="flab">Jump to</span><button type="button" class="o" data-a="jump" data-t="blk-favs">Favorites</button><button type="button" class="o" data-a="jump" data-t="blk-recent">Activity</button><button type="button" class="o" data-a="jump" data-t="blk-year">Your year</button><button type="button" class="o" data-a="jump" data-t="blk-stats">Statistics</button></nav>'+
   blk('favs','01','Favorite films','The four films that say the most about you.','','<div class="favs">'+favs+'</div>')+
@@ -4393,9 +4462,9 @@ function curMoods(){
   return list;
 }
 function moodInit(){
-  if(!Array.isArray(V.moods)){var m=S.profile.moodSel;V.moods=Array.isArray(m)?m.slice():(m?[m]:[])}
+  if(!Array.isArray(V.moods)){V.moods=[]}
   if(V.mm!=='mood'&&V.mm!=='sit'){V.mm=S.profile.moodMethod==='sit'?'sit':'mood'}
-  if(typeof V.sit!=='string'){V.sit=S.profile.moodSit||''}
+  if(typeof V.sit!=='string'){V.sit=''}
   if(!SITS.some(function(x){return x[0]===V.sit}))V.sit='';
   V.moods=V.moods.map(function(id){return MOODMAP[id]||id}).filter(function(id,i,a){return a.indexOf(id)===i&&MOODS.some(function(m){return m[0]===id})});
   if(!V.msrc){var s=S.profile.moodSrc;V.msrc=(s==='wl'||s==='diary'||s==='all')?s:'all'}
@@ -5103,7 +5172,7 @@ function refreshAvatarPrev(){
 }
 function openProfile(){
   var p=S.profile;
-  showModal('<form id="profform" autocomplete="off">'+mhead('Edit profile')+'<div class="mbody"><div class="pfphoto"><div class="avatar" id="pf-prev">'+avatarInner(p)+'</div><div class="pside"><button type="button" class="btn primary sm" data-a="pick-avatar">'+I.image+'Choose from gallery</button><button type="button" class="btn sm ghost" data-a="rm-avatar" id="pf-rm"'+(p.photo?'':' hidden')+'>Remove photo</button><input type="file" id="profile-file" accept="image/*,.jpg,.jpeg,.jfif,.png,.gif,.webp,.avif,.bmp,.tif,.tiff,.heic,.heif,.svg,.ico" hidden></div></div><div class="field"><label for="pf-name">Name</label><input id="pf-name" value="'+esc(p.name||viewerName)+'" maxlength="60" placeholder="Your name"></div><div class="field"><label for="pf-bio">A line about you</label><textarea id="pf-bio" rows="4" maxlength="300" placeholder="Slow cinema, long takes and films that stay with me.">'+esc(p.bio)+'</textarea></div>'+'</div><div class="mfoot"><span></span><div class="mfoot-r"><button type="button" class="btn" data-a="close">Cancel</button><button class="btn primary" type="submit">Save</button></div></div></form>','small');
+  showModal('<form id="profform" autocomplete="off">'+mhead('Edit profile')+'<div class="mbody"><div class="pfphoto"><div class="avatar" id="pf-prev">'+avatarInner(p)+'</div><div class="pside"><button type="button" class="btn primary sm" data-a="pick-avatar">'+I.image+'Choose from gallery</button><button type="button" class="btn sm ghost" data-a="rm-avatar" id="pf-rm"'+(p.photo?'':' hidden')+'>Remove photo</button><input type="file" id="profile-file" accept="image/*,.jpg,.jpeg,.jfif,.png,.gif,.webp,.avif,.bmp,.tif,.tiff,.heic,.heif,.svg,.ico" hidden></div></div><div class="field"><label for="pf-name">Name</label><input id="pf-name" value="'+esc(p.name||viewerName)+'" maxlength="60" placeholder="Your name"></div><div class="field"><label for="pf-bio">A line about you</label><textarea id="pf-bio" rows="4" maxlength="300" placeholder="I watch films to live other lives, and keep the ones that stay with me.">'+esc(p.bio)+'</textarea></div>'+'</div><div class="mfoot"><span></span><div class="mfoot-r"><button type="button" class="btn" data-a="close">Cancel</button><button class="btn primary" type="submit">Save</button></div></div></form>','small');
 }
 function openPickFav(slot){
   var seen={},fs=S.entries.slice().sort(byDate).map(function(e){return F(e.filmId)}).filter(function(f){if(!f||seen[f.id])return false;seen[f.id]=1;return true});
@@ -5761,7 +5830,7 @@ document.addEventListener('keydown',function(e){
   window.addEventListener('pagehide',function(){away=Date.now()});
   window.addEventListener('pageshow',function(e){if(e.persisted)back()});
 })();
-window.addEventListener('hashchange',function(){closeGS(true);V.listId=V.pendingList||null;V.pendingList=null;swapView()});
+window.addEventListener('hashchange',function(){if(route()!=='mood'){V.moods=[];V.sit='';V.mres=null;S.profile.moodSel=[];S.profile.moodSit=''}closeGS(true);V.listId=V.pendingList||null;V.pendingList=null;swapView()});
 
 /* ---------- refresh manual ---------- */
 var refreshing=false;
@@ -6317,5 +6386,29 @@ html[data-hdr="classic"] #view .hero2 .stats.kpis{background:color-mix(in srgb,v
 .yf-s i{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 45%,var(--surface)),var(--accent))!important}
 .yf .yf-f{display:block!important;font-family:var(--serif);font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 .yf .yf-f b{font-family:var(--sans);font-size:12px;margin-left:8px;white-space:nowrap}
+/* linhas por ano: ano, barra e número no mesmo eixo; "Best" por baixo da barra */
+.yl2 .yf{grid-template-columns:52px 72px minmax(0,1fr) 56px;grid-template-rows:32px auto;column-gap:18px;row-gap:4px;align-items:center;padding:14px}
+.yl2 .yf .yf-m{display:contents}
+.yl2 .yf .yf-d{grid-column:1;grid-row:1/3}
+.yl2 .yf .yf-y{grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+.yl2 .yf .yf-s{grid-column:3;grid-row:1;margin:0 8px 0 0}
+.yl2 .yf .yf-s i{min-width:14px}
+.yl2 .yf .yf-n{grid-column:4;grid-row:1;font-variant-numeric:tabular-nums}
+.yl2 .yf .yf-f{grid-column:3/5;grid-row:2;margin:0!important;line-height:1.4}
+@media (max-width:560px){
+.yl2 .yf{grid-template-columns:30px 54px minmax(0,1fr) 38px;column-gap:10px;padding:12px 6px}
+.yl2 .yf .yf-d{width:30px;height:30px}
+.yl2 .yf .yf-y,.yl2 .yf .yf-n b{font-size:22px}
+}
+/* estatísticas: total e detalhes em dois painéis distintos */
+/* perfil e estatísticas em dois cartões separados */
+html .hero2.herostats{margin-top:20px}
+html .hero2.herostats .stats.kpis{border-top:0}
+html .hero2.herostats .stats.kpis::before,html .hero2.herostats .stats.kpis::after{display:none}
+.hero2 .stats.kpis.det{gap:22px;padding-top:28px}
+.hero2 .stats.kpis.det .khead{align-self:stretch;gap:18px;padding:18px 24px;border:0;border-radius:16px;background:color-mix(in srgb,var(--accent) 76%,#000);color:#fff}
+.hero2 .stats.kpis.det .khead>b,.hero2 .stats.kpis.det .khead strong,.hero2 .stats.kpis.det .khead span{color:#fff}
+.hero2 .stats.kpis.det ul{padding:0 4px}
+@media (max-width:760px){.hero2 .stats.kpis.det .khead{padding:16px 20px}}
 </style>
 </body></html>
